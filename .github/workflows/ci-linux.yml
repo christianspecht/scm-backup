@@ -22,6 +22,7 @@ jobs:
         Tests_Github_PW : ${{ secrets.Tests_Github_PW }}
         Tests_Github_RepoPrivate : ${{ secrets.Tests_Github_RepoPrivate }}
         Tests_Bitbucket_Name : ${{ secrets.Tests_Bitbucket_Name }}
+        Tests_Bitbucket_ApiName : ${{ secrets.Tests_Bitbucket_ApiName }}
         Tests_Bitbucket_PW : ${{ secrets.Tests_Bitbucket_PW }}
         Tests_Bitbucket_RepoPrivateGit : ${{ secrets.Tests_Bitbucket_RepoPrivateGit }}
         Tests_Gitlab_Name : ${{ secrets.Tests_Gitlab_Name }}
