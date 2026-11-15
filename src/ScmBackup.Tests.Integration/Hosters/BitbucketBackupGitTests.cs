@@ -25,6 +25,7 @@ namespace ScmBackup.Tests.Integration.Hosters
             this.source.Type = "user";
             this.source.Name = this.GetUserName(usePrivateRepo);
             this.source.AuthName = TestHelper.EnvVar(prefix, "Name");
+            this.source.ApiAuthName = TestHelper.EnvVar(prefix, "ApiName");
             this.source.Password = TestHelper.EnvVar(prefix, "PW");
 
             var config = new Config();

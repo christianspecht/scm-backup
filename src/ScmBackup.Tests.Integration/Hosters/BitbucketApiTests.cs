@@ -37,6 +37,11 @@ namespace ScmBackup.Tests.Integration.Hosters
             get { return false; }
         }
 
+        internal override string ApiAuthName
+        {
+            get { return TestHelper.EnvVar(this.EnvVarPrefix, "ApiName"); }
+        }
+
         public BitbucketApiTests()
         {
             this.sut = new BitbucketApi(new HttpRequest());
@@ -51,6 +56,7 @@ namespace ScmBackup.Tests.Integration.Hosters
             source.Type = "user";
             source.Name = this.HosterUser;
             source.AuthName = TestHelper.EnvVar(this.EnvVarPrefix, "Name");
+            source.ApiAuthName = this.ApiAuthName;
             source.Password = TestHelper.EnvVar(this.EnvVarPrefix, "PW");
 
             var repoList = sut.GetRepositoryList(source);

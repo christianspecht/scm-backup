@@ -7,6 +7,7 @@ $env:Tests_Github_PW = 'not-the-real-password'                                # 
 $env:Tests_Github_RepoPrivate = 'scm-backup-test-private'                     # a private repository
 
 $env:Tests_Bitbucket_Name = 'scm-backup-testuser'                             # User for authentication. Must have read permission for private repo.
+$env:Tests_Bitbucket_ApiName = 'email@example.com'                            # Email for API authentication --> https://docs.scm-backup.org/en/latest/config-bitbucket.html#authentication
 $env:Tests_Bitbucket_PW = 'not-the-real-password'                             # the user's app password
 $env:Tests_Bitbucket_RepoPrivateGit = 'scm-backup-test-private-git'           # a private repository
 

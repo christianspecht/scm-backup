@@ -69,6 +69,14 @@ namespace ScmBackup.Tests.Integration.Hosters
         internal abstract bool SkipUnauthenticatedTests { get; }
 
         /// <summary>
+        /// user name for API authentication; return null when the hoster uses AuthName
+        /// </summary>
+        internal virtual string ApiAuthName
+        {
+            get { return null; }
+        }
+
+        /// <summary>
         /// this needs to be created in the child classes' constructor:
         /// </summary>
         internal IHosterApi sut;
@@ -133,8 +141,7 @@ namespace ScmBackup.Tests.Integration.Hosters
             source.Hoster = this.ConfigHoster;
             source.Type = "user";
             source.Name = this.HosterUser;
-            source.AuthName = TestHelper.EnvVar(this.EnvVarPrefix, "Name");
-            source.Password = "invalid-password";
+            this.SetAuthentication(source, TestHelper.EnvVar(this.EnvVarPrefix, "Name"), "invalid-password");
 
             List<HosterRepository> repoList;
             Assert.ThrowsAny<Exception>(() => repoList = sut.GetRepositoryList(source));
@@ -149,8 +156,7 @@ namespace ScmBackup.Tests.Integration.Hosters
             source.Hoster = this.ConfigHoster;
             source.Type = "user";
             source.Name = this.HosterUser;
-            source.AuthName = TestHelper.EnvVar(this.EnvVarPrefix, "Name");
-            source.Password = TestHelper.EnvVar(this.EnvVarPrefix, "PW");
+            this.SetAuthentication(source, TestHelper.EnvVar(this.EnvVarPrefix, "Name"));
 
             var repoList = sut.GetRepositoryList(source);
 
@@ -209,8 +215,7 @@ namespace ScmBackup.Tests.Integration.Hosters
             source.Hoster = this.ConfigHoster;
             source.Type = "org";
             source.Name = this.HosterOrganization;
-            source.AuthName = TestHelper.EnvVar(this.EnvVarPrefix, "Name");
-            source.Password = TestHelper.EnvVar(this.EnvVarPrefix, "PW");
+            this.SetAuthentication(source, TestHelper.EnvVar(this.EnvVarPrefix, "Name"));
 
             var repoList = sut.GetRepositoryList(source);
 
@@ -237,8 +242,7 @@ namespace ScmBackup.Tests.Integration.Hosters
             source.Hoster = this.ConfigHoster;
             source.Type = "user";
             source.Name = TestHelper.EnvVar(this.EnvVarPrefix, "Name");
-            source.AuthName = source.Name;
-            source.Password = TestHelper.EnvVar(this.EnvVarPrefix, "PW");
+            this.SetAuthentication(source, source.Name);
 
             var repoList = sut.GetRepositoryList(source);
 
@@ -264,6 +268,13 @@ namespace ScmBackup.Tests.Integration.Hosters
             var repoList = sut.GetRepositoryList(source);
 
             Assert.True(repoList.Count > this.Pagination_MinNumberOfRepos);
+        }
+
+        private void SetAuthentication(ConfigSource source, string authName, string password = null)
+        {
+            source.AuthName = authName;
+            source.ApiAuthName = this.ApiAuthName;
+            source.Password = password ?? TestHelper.EnvVar(this.EnvVarPrefix, "PW");
         }
 
         private bool ValidateUrls(HosterRepository repo)
