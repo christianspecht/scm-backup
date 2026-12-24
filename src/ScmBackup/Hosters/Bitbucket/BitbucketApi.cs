@@ -79,7 +79,7 @@ namespace ScmBackup.Hosters.Bitbucket
                     switch (result.Status)
                     {
                         case HttpStatusCode.Unauthorized:
-                            throw new AuthenticationException(string.Format(Resource.ApiAuthenticationFailed, source.AuthName));
+                            throw new AuthenticationException(string.Format(Resource.ApiAuthenticationFailed, source.ApiAuthName));
                         case HttpStatusCode.Forbidden:
                             throw new SecurityException(Resource.ApiMissingPermissions);
                         case HttpStatusCode.NotFound:
