@@ -1,4 +1,5 @@
 ﻿using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using ScmBackup.Configuration;
 using ScmBackup.Http;
 using System;
@@ -79,7 +80,7 @@ namespace ScmBackup.Hosters.Bitbucket
                     switch (result.Status)
                     {
                         case HttpStatusCode.Unauthorized:
-                            throw new AuthenticationException(string.Format(Resource.ApiAuthenticationFailed, source.ApiAuthName));
+                            throw new AuthenticationException(string.Format(Resource.ApiAuthenticationFailed, source.ApiAuthName) + " : " + this.GetApiErrorMessage(result.Content));
                         case HttpStatusCode.Forbidden:
                             throw new SecurityException(Resource.ApiMissingPermissions);
                         case HttpStatusCode.NotFound:
@@ -89,6 +90,25 @@ namespace ScmBackup.Hosters.Bitbucket
             }
 
             return list;
+        }
+
+        private string GetApiErrorMessage(string content)
+        {
+            if (string.IsNullOrWhiteSpace(content))
+            {
+                return content;
+            }
+
+            try
+            {
+                var json = JObject.Parse(content);
+                var message = json.SelectToken("error.message");
+                return message == null ? content : message.Value<string>();
+            }
+            catch (JsonException)
+            {
+                return content;
+            }
         }
     }
 }
